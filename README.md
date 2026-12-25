@@ -27,12 +27,15 @@ It looks at three columns, its own and the two next to it, and moves to the one 
 ## How it is built
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 260, "minNodeWidth": 50, "rankSpacing": 30, "nodeSpacing": 30, "diagramPadding": 10}}}%%
 flowchart LR
-    K[Keyboard] --> M[move]
-    A[Autopilot] --> M
-    M --> G[Game<br/>rules only, no drawing]
-    G --> D[draw<br/>pygame window]
-    G --> T[tests and<br/>simulated games]
+    K["Keyboard"] --> M["move"]
+    A["Autopilot"] --> M
+    M --> G["Game<br/>rules only, no drawing"]
+    G --> D["draw<br/>pygame window"]
+    G --> T["tests and<br/>simulated games"]
+    D & T ~~~ pad["...................."]:::pad
+    classDef pad fill:none,stroke:none,color:transparent
 ```
 
 The rules live in one small class that knows nothing about the screen. The same class runs the game window, the autopilot, the 500 simulated games and the tests (`python -m pytest`).
